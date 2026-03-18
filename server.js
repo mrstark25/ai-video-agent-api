@@ -1597,6 +1597,10 @@
 // Stack: Express + Groq + Tavus + Pexels + Shotstack + ElevenLabs
 // Run: node server.js
 
+// server.js — AI Video Production Agent Backend
+// Stack: Express + Groq + Tavus + Pexels + Shotstack + ElevenLabs
+// Run: node server.js
+
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -1606,8 +1610,12 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.use(cors({
+  origin: true,  // Allow ALL origins (for MVP — tighten later)
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
+}));
+app.use(express.json({ limit: "50mb" }));
 
 const upload = multer({ dest: "uploads/" });
 
